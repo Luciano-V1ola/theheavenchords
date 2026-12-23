@@ -93,7 +93,7 @@ export default function SongFormFields({ value, onChange, showPreview = true }: 
         </div>
         <div>
           <Label>Fuente</Label>
-          <Select value={value.font ?? "arial"} onValueChange={(f) => set({ font: f as SongFont })}>
+          <Select value={value.font ?? "monospace"} onValueChange={(f) => set({ font: f as SongFont })}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               {FONT_OPTIONS.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
