@@ -1,3 +1,4 @@
+import { songFontClass } from "@/lib/song-font";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -19,7 +20,7 @@ type Props = {
 };
 
 export default function SongPreview({ title, artist, song_key, lyrics, chordsLyrics, degreesLyrics, font, bpm, time_signature }: Props) {
-  const fontClass = (font ?? "arial") === "calibri" ? "font-calibri" : "font-arial";
+  const fontClass = songFontClass(font);
   const [displayMode, setDisplayMode] = useState<"chords" | "degrees" | "lyrics">("chords");
   // Siempre usar la letra que se está editando en vivo. El renderer se encarga
   // de convertir acordes ↔ grados según `displayMode`, así cualquier cambio en

@@ -1,3 +1,4 @@
+import { packLyrics, unpackLyrics } from "@/lib/song-font";
 import { useEffect, useState, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -25,15 +26,6 @@ type Item = {
 
 type Props = { church: Membership; setlist: Setlist; onBack: () => void };
 
-function packLyrics(lyrics: string, font: SongFont | undefined): string {
-  const f = font ?? "arial";
-  return `[font:${f}]\n${lyrics.replace(/^\[font:(arial|calibri)\]\s*\n?/i, "")}`;
-}
-function unpackLyrics(lyrics: string): { font: SongFont; clean: string } {
-  const m = lyrics.match(/^\[font:(arial|calibri)\]\s*\n?/i);
-  if (!m) return { font: "arial", clean: lyrics };
-  return { font: m[1].toLowerCase() as SongFont, clean: lyrics.slice(m[0].length) };
-}
 
 export default function SetlistDetail({ church, setlist, onBack }: Props) {
   const [items, setItems] = useState<Item[]>([]);

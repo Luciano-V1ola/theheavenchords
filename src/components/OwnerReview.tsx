@@ -1,3 +1,4 @@
+import { packLyrics, unpackLyrics } from "@/lib/song-font";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,15 +25,6 @@ type Item = {
   time_signature?: string | null;
 };
 
-function packLyrics(lyrics: string, font: SongFont | undefined): string {
-  const f = font ?? "arial";
-  return `[font:${f}]\n${lyrics.replace(/^\[font:(arial|calibri)\]\s*\n?/i, "")}`;
-}
-function unpackLyrics(lyrics: string): { font: SongFont; clean: string } {
-  const m = lyrics.match(/^\[font:(arial|calibri)\]\s*\n?/i);
-  if (!m) return { font: "arial", clean: lyrics };
-  return { font: m[1].toLowerCase() as SongFont, clean: lyrics.slice(m[0].length) };
-}
 
 // Bandeja de Revisión: 2 secciones
 //  - Pendientes: propuestas nuevas que esperan aprobación.

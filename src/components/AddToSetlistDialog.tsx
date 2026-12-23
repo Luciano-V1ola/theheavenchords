@@ -1,3 +1,4 @@
+import { packLyrics } from "@/lib/song-font";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -37,7 +38,7 @@ export default function AddToSetlistDialog({ church, song, onClose }: Props) {
     setSaving(true);
     // Re-empaca la fuente como metadata al inicio para que la copia conserve la tipografía
     const font = song.font ?? "arial";
-    const lyricsToStore = `[font:${font}]\n${song.lyrics.replace(/^\[font:(arial|calibri)\]\s*\n?/i, "")}`;
+    const lyricsToStore = packLyrics(song.lyrics, font);
     const { error } = await supabase.from("setlist_songs").insert({
       setlist_id: selected,
       global_song_id: song.id,

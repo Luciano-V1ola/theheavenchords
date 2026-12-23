@@ -1,3 +1,4 @@
+import { unpackLyrics } from "@/lib/song-font";
 import { useCallback, useEffect, useState } from "react";
 import PageMetadata from "@/components/PageMetadata";
 import { isPublicSong } from "@/lib/seo";
@@ -125,9 +126,7 @@ export default function Index() {
 
       // Si es solo aprobada y no oculta, mostrarla. (RLS ya filtra por anon.)
       const lyricsRaw: string = (data as any).lyrics ?? "";
-      const fontMatch = lyricsRaw.match(/^\[font:(arial|calibri)\]\s*\n?/i);
-      const font = fontMatch ? (fontMatch[1].toLowerCase() as "arial" | "calibri") : null;
-      const clean = fontMatch ? lyricsRaw.slice(fontMatch[0].length) : lyricsRaw;
+      const { font, clean } = unpackLyrics(lyricsRaw);
 
       // Nombre del colaborador
       let contributor_name: string | null = null;

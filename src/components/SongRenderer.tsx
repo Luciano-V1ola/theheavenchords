@@ -1,6 +1,8 @@
 import React, { useMemo } from "react";
 import { noteIndex, renderLines } from "../lib/chords";
 import type { SongFont } from "./SongFormFields";
+import { songFontClass } from "../lib/song-font";
+import { layoutMonospaceLine } from "../lib/monospace-layout";
 
 // Componente único de renderizado usado en:
 //  - SongViewer (visor de canción)
@@ -70,7 +72,8 @@ export default function SongRenderer({
     [lyrics, semitones, resolvedCurrent, displayMode, resolvedOriginal],
   );
 
-  const fontClass = (font ?? "arial") === "calibri" ? "font-calibri" : "font-arial";
+  const fontClass = songFontClass(font);
+  const rawLines = lyrics.split("\n");
 
   const rendered: JSX.Element[] = [];
   for (let i = 0; i < lines.length; i++) {
@@ -80,6 +83,19 @@ export default function SongRenderer({
     if (l.type === "section") { rendered.push(<div key={i} className="section-line">{l.text}</div>); continue; }
     if (l.type === "chord") {
       const nxt = lines[i + 1];
+      if (font === "monospace") {
+        const paired = nxt && nxt.type === "text" && nxt.text.trim() !== "";
+        const aligned = layoutMonospaceLine(rawLines[i], token =>
+          renderLines(token, semitones, resolvedCurrent, displayMode, resolvedOriginal)[0].text.trim(),
+          paired ? nxt.text : "",
+        );
+        rendered.push(<div key={i} className="chord-line whitespace-pre">{aligned.chord || "\u00A0"}</div>);
+        if (paired) {
+          rendered.push(<div key={`${i}-lyric`} className="whitespace-pre">{aligned.lyric}</div>);
+          i++;
+        }
+        continue;
+      }
       if (nxt && nxt.type === "text" && nxt.text.trim() !== "") {
         rendered.push(<ChordLyricPair key={i} chord={l.text} lyric={nxt.text} />);
         i++;

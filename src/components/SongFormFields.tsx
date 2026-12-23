@@ -28,10 +28,12 @@ function lyricsToChords(lyrics: string, key: string): string {
 }
 
 // Tipografías disponibles para mostrar la canción
-export type SongFont = "arial" | "calibri";
+import type { SongFont } from "@/lib/song-font";
+export type { SongFont } from "@/lib/song-font";
 export const FONT_OPTIONS: { value: SongFont; label: string }[] = [
   { value: "arial", label: "Arial" },
   { value: "calibri", label: "Calibri" },
+  { value: "monospace", label: "Monoespaciada (estilo Cifra Club)" },
 ];
 
 // Compases comunes (sugerencias rápidas)

@@ -1,3 +1,4 @@
+import { unpackLyrics } from "../src/lib/song-font";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import SongRenderer from "../src/components/SongRenderer";
@@ -25,9 +26,7 @@ export function injectHead(template: string, meta: { title: string; description:
 }
 
 export function songHtml(template: string, song: PublicSong) {
-  const match = song.lyrics.match(/^\[font:(arial|calibri)\]\s*\n?/i);
-  const lyrics = match ? song.lyrics.slice(match[0].length) : song.lyrics;
-  const font = match?.[1].toLowerCase() === "calibri" ? "calibri" : "arial";
+  const { font, clean: lyrics } = unpackLyrics(song.lyrics);
   const body = renderToStaticMarkup(createElement(SongRenderer, { lyrics, song_key: song.song_key, font, fontSize: 16 }));
   const content = `<main class="max-w-4xl mx-auto p-4"><a href="/">The Heaven Chords</a><article><h1 class="font-bold text-2xl">${escapeHtml(song.title)}</h1>${song.artist ? `<p>${escapeHtml(song.artist)}</p>` : ""}<p>Tono: ${escapeHtml(song.song_key)}${song.bpm ? ` · BPM: ${song.bpm}` : ""}${song.time_signature ? ` · Compás: ${escapeHtml(song.time_signature)}` : ""}</p>${body}</article></main>`;
   return injectHead(template, songMetadata(song), true).replace(/<div\s+id="root"[^>]*>\s*<\/div>/, `<div id="root">${content}</div>`);

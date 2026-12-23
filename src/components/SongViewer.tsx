@@ -1,3 +1,4 @@
+import { unpackLyrics, songFontClass } from "@/lib/song-font";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -41,11 +42,6 @@ type Props = {
   shareUrl?: string;
 };
 
-function extractFont(lyrics: string): { font: SongFont | null; clean: string } {
-  const m = lyrics.match(/^\[font:(arial|calibri)\]\s*\n?/i);
-  if (!m) return { font: null, clean: lyrics };
-  return { font: m[1].toLowerCase() as SongFont, clean: lyrics.slice(m[0].length) };
-}
 
 // Renderizado unificado en SongRenderer (usado por preview/editor/visor).
 
@@ -68,9 +64,9 @@ export default function SongViewer({ song, onBack, onEdit, siblings, onSelect, d
   const scrollRef = useRef<number | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
 
-  const { font: embeddedFont, clean } = useMemo(() => extractFont(song.lyrics), [song.lyrics]);
+  const { font: embeddedFont, clean } = useMemo(() => unpackLyrics(song.lyrics), [song.lyrics]);
   const font: SongFont = song.font ?? embeddedFont ?? "arial";
-  const fontClass = font === "calibri" ? "font-calibri" : "font-arial";
+  const fontClass = songFontClass(font);
 
   useEffect(() => { setCurrentKey(song.song_key); window.scrollTo({ top: 0 }); }, [song.song_key, song.id, song.title]);
 
