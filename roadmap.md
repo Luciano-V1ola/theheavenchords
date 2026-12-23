@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Review every catalog artist, update only verified performers, and deliver the pending-song report.
-- [ ] Apply the artist-aware SEO title format to runtime and prerendered songs; verify regression tests.
+- [x] Review all 86 current catalog records; correct 13 verified artist fields and report 17 unresolved version attributions in docs/catalog-artist-review.md.
+- [x] Apply the artist-aware SEO title format to runtime and prerendered songs; nine regression tests and a direct-song reload check passed.
 
 - [x] Correct route/section titles and stale metadata.
 - [x] Add native song-title links without breaking card actions.
