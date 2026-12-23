@@ -31,9 +31,9 @@ function lyricsToChords(lyrics: string, key: string): string {
 import type { SongFont } from "@/lib/song-font";
 export type { SongFont } from "@/lib/song-font";
 export const FONT_OPTIONS: { value: SongFont; label: string }[] = [
-  { value: "arial", label: "Arial" },
-  { value: "calibri", label: "Calibri" },
   { value: "monospace", label: "Monoespaciada" },
+  { value: "calibri", label: "Calibri" },
+  { value: "arial", label: "Arial" },
 ];
 
 // Compases comunes (sugerencias rápidas)
