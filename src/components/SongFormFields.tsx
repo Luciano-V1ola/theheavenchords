@@ -33,7 +33,7 @@ export type { SongFont } from "@/lib/song-font";
 export const FONT_OPTIONS: { value: SongFont; label: string }[] = [
   { value: "arial", label: "Arial" },
   { value: "calibri", label: "Calibri" },
-  { value: "monospace", label: "Monoespaciada (estilo Cifra Club)" },
+  { value: "monospace", label: "Monoespaciada" },
 ];
 
 // Compases comunes (sugerencias rápidas)
